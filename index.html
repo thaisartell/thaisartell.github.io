@@ -22,8 +22,8 @@
           <span class="brand-name" aria-hidden="true">S</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="#projects">Projects</a>
-          <a href="#work">Work</a>
+          <a href="projects/index.html">Projects</a>
+          <a href="work.html">Work</a>
           <a href="cookbook.html">Cookbook</a>
           <a href="assets/resume/richard-sartell-resume.pdf">R&eacute;sum&eacute;</a>
         </nav>
@@ -33,12 +33,10 @@
     <main id="main">
       <section class="wrap hero" aria-labelledby="hero-heading">
         <div class="hero-frame">
-          <picture class="hero-banner" aria-hidden="true">
-            <source srcset="assets/images/pixel-sorter-still.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="assets/images/pixel-sorter.gif" width="500" height="281" alt="">
-          </picture>
           <div class="hero-copy">
-            <h1 id="hero-heading">Richard &ldquo;Thai&rdquo; Sartell</h1>
+            <p class="hero-kicker">Embedded &middot; Linux &middot; Hardware</p>
+            <h1 id="hero-heading">Richard &ldquo;Thai&rdquo; Sartell.</h1>
+            <p class="hero-lede">Currently redesigning the <span class="nowrap">mini-mScope</span> at Objective Biotechnology.</p>
             <div class="actions">
               <a class="button button-solid" href="assets/resume/richard-sartell-resume.pdf">R&eacute;sum&eacute;</a>
               <a class="social-link" href="https://github.com/thaisartell" aria-label="GitHub profile">
@@ -53,143 +51,38 @@
               </a>
             </div>
           </div>
+          <img class="hero-art" src="assets/images/sisyphus.png" width="505" height="614" alt="Ink sketch of Sisyphus pushing a boulder up a slope">
         </div>
       </section>
 
-      <div class="section split">
-        <section id="cookbook" aria-labelledby="cookbook-heading">
-          <header class="section-head">
-            <div class="ornament-rule" aria-hidden="true"><span class="tile"></span></div>
-            <h2 id="cookbook-heading">Cookbook</h2>
-            <p>Recipes enable 1 dish. Principles enable 100.</p>
-          </header>
-          <div class="kitchen-teaser">
-            <div>
-              <p class="smallcaps">From the cookbook</p>
-              <p class="tonight"><a id="tonight-link" href="cookbook.html">Open the cookbook</a></p>
-            </div>
-            <a class="button button-ghost" href="cookbook.html">Access my cookbook &rarr;</a>
-          </div>
-        </section>
+      <nav class="section tiles" aria-label="Sections">
+        <a class="tile-link" href="projects/index.html">
+          <span class="tile-index">I</span>
+          <span class="tile-title">Projects</span>
+          <span class="tile-note">Firmware, FPGA, VLSI, Linux, PCBs</span>
+          <span class="tile-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="tile-link" href="work.html">
+          <span class="tile-index">II</span>
+          <span class="tile-title">Work</span>
+          <span class="tile-note">Objective Bio, Boston Scientific, Punch Through</span>
+          <span class="tile-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="tile-link" href="cookbook.html">
+          <span class="tile-index">III</span>
+          <span class="tile-title">Cookbook</span>
+          <span class="tile-note">Recipes enable 1 dish. Principles enable 100.</span>
+          <span class="tile-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
 
-        <section class="epigraph-panel" aria-label="Epigraphs">
-          <div class="ornament-rule" aria-hidden="true"><span class="tile"></span></div>
-          <ul class="epigraphs">
-            <li>&ldquo;Self-confidence is the first requisite to great undertakings.&rdquo;<cite>Samuel Johnson</cite></li>
-            <li>&ldquo;The man that loves walking will walk further than the man that loves the destination.&rdquo;<cite>Sal Di Stefano</cite></li>
-          </ul>
-        </section>
-      </div>
-
-      <section class="section" id="projects" aria-labelledby="projects-heading">
-        <header class="section-head">
-          <div class="ornament-rule" aria-hidden="true"><span class="tile"></span></div>
-          <h2 id="projects-heading">Projects</h2>
-        </header>
-
-        <div class="project-list">
-          <article class="project" id="project-syndex">
-            <div class="project-copy">
-              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>STRIVE Medical, University of Minnesota</span></p>
-              <h3><a href="projects/syndex.html">SynDex</a></h3>
-              <p class="project-subtitle">Robotic surgical simulation system</p>
-              <p>
-                Led firmware development for a desktop-connected robotic surgical training arm: a Teensy 4.1
-                reading joint encoders over I2C, driving ODrive motor controllers over CAN, and streaming a custom
-                USB packet format to a Unity simulation.
-              </p>
-              <a class="read-more" href="projects/syndex.html">Learn more &rarr;</a>
-            </div>
-            <figure class="project-figure">
-              <img src="assets/diagrams/syndexAssembly_2.png" width="648" height="339" loading="lazy" alt="SynDex robotic arm CAD model beside the controller PCB layout">
-            </figure>
-          </article>
-
-          <article class="project" id="project-linux-ics">
-            <div class="project-copy">
-              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>Boston Scientific</span></p>
-              <h3><a href="projects/linux-internet-connection-sharing.html">Linux Internet Connection Sharing</a></h3>
-              <p class="project-subtitle">R&amp;D systems engineering internship</p>
-              <p>
-                A Bash/systemd connectivity service for a medical imaging platform: interface discovery, IPv4 and
-                DNS forwarding, NAT, and firewall management, with a diagnostic service for maintenance verification.
-              </p>
-              <a class="read-more" href="projects/linux-internet-connection-sharing.html">Learn more &rarr;</a>
-            </div>
-            <figure class="project-figure">
-              <img src="assets/diagrams/icsNetworkFlow.png" width="1127" height="750" loading="lazy" alt="Conceptual network flow for the Linux Internet Connection Sharing service">
-            </figure>
-          </article>
-
-          <article class="project" id="project-smart-nas">
-            <div class="project-copy">
-              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>Senior Design Project</span></p>
-              <h3><a href="projects/smart-network-attached-storage.html">Smart Network-Attached Storage</a></h3>
-              <p class="project-subtitle">Embedded control and hardware validation</p>
-              <p>
-                Raspberry Pi Pico 2 W captive portal that toggles GPIO as a power-control module for automated
-                wireless backup, plus stage-by-stage stress testing of the over-voltage protection circuit.
-              </p>
-              <a class="read-more" href="projects/smart-network-attached-storage.html">Learn more &rarr;</a>
-            </div>
-            <figure class="project-figure">
-              <img src="assets/diagrams/snasAssemblyPhoto.png" width="233" height="166" loading="lazy" alt="Physical Smart NAS assembly with its stacked controller and protection circuit boards">
-            </figure>
-          </article>
-
-          <article class="project" id="project-ecg">
-            <div class="project-copy">
-              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>Junior Design Project</span></p>
-              <h3><a href="projects/electrocardiogram-acquisition-system.html">Electrocardiogram (ECG/EKG) System</a></h3>
-              <p class="project-subtitle">Analog front end, PCB, MCU acquisition, UART visualization</p>
-              <p>
-                Designed and verified an Altium PCB. Tested end to end and stage by stage, from the analog
-                heartbeat at the electrodes to the digital trace on screen.
-              </p>
-              <a class="read-more" href="projects/electrocardiogram-acquisition-system.html">Learn more &rarr;</a>
-            </div>
-            <figure class="project-figure">
-              <img src="assets/diagrams/ecgPcbRender.png" width="1289" height="986" loading="lazy" alt="3D render of the ECG acquisition PCB">
-            </figure>
-          </article>
-        </div>
+      <section class="section epigraph-panel" aria-label="Epigraph">
+        <div class="ornament-rule" aria-hidden="true"><span class="tile"></span></div>
+        <figure class="epigraphs">
+          <blockquote id="quote-text">&ldquo;Self-confidence is the first requisite to great undertakings.&rdquo;</blockquote>
+          <figcaption><cite id="quote-author">Samuel Johnson</cite></figcaption>
+        </figure>
       </section>
-
-      <section class="section" id="work" aria-labelledby="work-heading">
-        <header class="section-head">
-          <div class="ornament-rule" aria-hidden="true"><span class="tile"></span></div>
-          <h2 id="work-heading">Work</h2>
-          <p>Biotechnology research-only engineering, network engineering, and embedded med-device infrastructure.</p>
-        </header>
-
-        <ol class="timeline" reversed>
-          <li class="job is-current">
-            <p class="job-when">Oct. 2026 &ndash; Present</p>
-            <div>
-              <h3>Objective Biotechnology</h3>
-              <p class="job-role">Embedded &amp; Electrical Engineering Intern</p>
-              <p>Improving life for lab mice. Currently redesigning Objective Biotechnology&rsquo;s mini-mScope embedded and electrical system.</p>
-            </div>
-          </li>
-          <li class="job">
-            <p class="job-when">May 2026 &ndash; Aug. 2026</p>
-            <div>
-              <h3>Boston Scientific</h3>
-              <p class="job-role">R&amp;D Systems Engineering Intern</p>
-              <p>Created an Internet Connection Sharing Linux service, turning a bare Ubuntu 24.04 LTS server into a router. Also created supplementary network diagnostic tooling and documentation.</p>
-            </div>
-          </li>
-          <li class="job">
-            <p class="job-when">Feb. 2025 &ndash; Apr. 2026</p>
-            <div>
-              <h3>Punch Through</h3>
-              <p class="job-role">Associate Embedded Software &amp; Electrical Engineer</p>
-              <p>Developed Pytest hardware-in-the-loop and E2E tests for Inspire Sleep patient remote and clinician controller firmware, including embedded Jenkins CI pipeline maintenance. Delivered a PCB layout for client test infrastructure, and contributed to 100% firmware unit test coverage.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
     </main>
 
     <footer class="site-footer" id="contact">
@@ -215,16 +108,6 @@
       </div>
     </footer>
 
-    <script src="js/recipes.js"></script>
-    <script>
-      // Suggest one dish from the cookbook on the home page.
-      (function () {
-        var link = document.getElementById("tonight-link");
-        if (!link || !window.RECIPES || !RECIPES.length) return;
-        var r = RECIPES[Math.floor(Math.random() * RECIPES.length)];
-        link.textContent = r.name;
-        link.href = "cookbook.html#" + r.slug;
-      })();
-    </script>
+    <script src="js/quotes.js"></script>
   </body>
 </html>

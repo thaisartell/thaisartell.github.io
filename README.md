@@ -24,8 +24,14 @@ Detailed case-study scaffolds live in:
 - `projects/linux-internet-connection-sharing.html`
 - `projects/smart-network-attached-storage.html`
 - `projects/electrocardiogram-acquisition-system.html`
+- `projects/fp32-gemm-accelerator.html`
+- `projects/8t-sram-compute-in-memory.html`
 
 Search for `TODO` to find placeholder URLs, missing media, and sections that need confirmed details.
+
+## Edit The Quotes
+
+The home page shows one quote per visit from the bank in `js/quotes.js`. Add entries as `{ text, author }`, without quotation marks.
 
 ## Edit The Cookbook
 

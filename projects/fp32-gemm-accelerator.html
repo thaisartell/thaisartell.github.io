@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FP32 GEMM Accelerator | Richard Sartell</title>
+    <meta name="description" content="FP32 matrix-multiply accelerator in Vitis HLS for the AMD Alveo U50: 435 times faster than baseline.">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../index.html" aria-label="Richard Sartell, home">
+          <img src="../assets/images/coat-of-arms.png" width="323" height="520" alt="">
+          <span class="brand-name" aria-hidden="true">S</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Projects</a>
+          <a href="../work.html">Work</a>
+          <a href="../cookbook.html">Cookbook</a>
+          <a href="../assets/resume/richard-sartell-resume.pdf">R&eacute;sum&eacute;</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case-header">
+        <a class="back-home-link" href="index.html">&larr; All projects</a>
+        <p class="eyebrow">EE 4301, University of Minnesota</p>
+        <h1>FP32 GEMM Accelerator</h1>
+        <p class="hero-subtitle">Vitis HLS on AMD Alveo U50</p>
+      </section>
+
+      <div class="case-layout">
+        <article class="case-outline">
+          <section>
+            <h2>Overview</h2>
+            <p>
+              A hardware kernel for single-precision matrix multiply (C = &alpha;AB + &beta;C) on 4096&thinsp;&times;&thinsp;4096 matrices,
+              written in C++ for Vitis HLS and targeting the Alveo U50. Starting from a kernel with no pragmas, I applied one
+              optimization at a time and measured each from the synthesis report.
+            </p>
+            <figure class="case-figure case-figure-wide">
+              <img src="../assets/diagrams/gemmSpeedup.svg" width="640" height="322" alt="Bar chart of estimated speedup per optimization step, from 1 times at baseline to 1264.5 times after unrolling, with the final wide-bus design at 435 times">
+              <figcaption>Estimated speedup per step (synthesized cycles &times; estimated clock period).</figcaption>
+            </figure>
+          </section>
+          <section>
+            <h2>Optimization Steps</h2>
+            <ul>
+              <li><strong>Tiling (8.3&times;).</strong> 16&thinsp;&times;&thinsp;16 on-chip buffers for A, B and C, so each element is reused from BRAM instead of fetched from DRAM for every multiply-add.</li>
+              <li><strong>Pipelined load and store (8.6&times;).</strong> II&nbsp;=&nbsp;1 on the transfer loops: one float per cycle, the most a 32-bit AXI port can deliver.</li>
+              <li><strong>Pipelined compute (223.6&times;).</strong> Pipelining the j loop fully unrolls k, so one C element (16 multiply-adds) finishes per cycle.</li>
+              <li><strong>Loop flatten (843.5&times;).</strong> Merging the i and j loops fills the 123-cycle pipeline once per tile instead of once per row: 379 cycles per tile instead of 2,224.</li>
+              <li><strong>Unroll and array partition (1264.5&times;).</strong> Pipelining the i loop unrolls j and k: 256 multiply-adds per cycle on 2,048 DSPs, with the buffers partitioned so every lane has its own port.</li>
+              <li><strong>512-bit wide bus (435&times;, final).</strong> One 512-bit AXI beat carries a full 16-float tile row, so a tile loads in 16 transfers instead of 256.</li>
+            </ul>
+            <p>
+              The wide bus cut transfers 16-fold but came out slower than the step before it: the library copy routine loops over a
+              length known only at run time, which HLS cannot pipeline. Pipelining that loop, and a ping-pong buffer to overlap
+              loading with compute, are the next steps.
+            </p>
+          </section>
+          <section>
+            <h2>Results</h2>
+            <table class="data-table">
+              <thead><tr><th scope="col">Design</th><th scope="col">Est. time</th><th scope="col">DSP</th><th scope="col">BRAM</th><th scope="col">LUT</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Baseline</th><td>34,105 s</td><td>5</td><td>34</td><td>8,136</td></tr>
+                <tr><th scope="row">Unroll + partition</th><td>27.0 s</td><td>2,048</td><td>90</td><td>108,978</td></tr>
+                <tr><th scope="row">Wide bus (final)</th><td>78.4 s</td><td>2,048</td><td>90</td><td>115,264</td></tr>
+              </tbody>
+            </table>
+            <p>
+              Tile size: 8&thinsp;&times;&thinsp;8 ran in 353&nbsp;s on 512 DSPs; 16&thinsp;&times;&thinsp;16 in 78&nbsp;s on 2,048.
+              32&thinsp;&times;&thinsp;32 would need over 8,000 DSPs, past the device&rsquo;s budget.
+            </p>
+          </section>
+          <section>
+            <h2>Verification</h2>
+            <p>
+              C simulation at full size (N&nbsp;=&nbsp;4096): 0 wrong out of 16,777,216 outputs. C/RTL co-simulation at N&nbsp;=&nbsp;32: pass, 0 wrong out of 1,024.
+            </p>
+          </section>
+        </article>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href="../index.html" aria-label="Home"><img class="footer-crest" src="../assets/images/coat-of-arms.png" width="323" height="520" alt=""></a>
+        <div>
+          <p class="motto">Caelum ipsum petimus</p>
+          <p class="motto-translation">We seek heaven itself. &mdash; Sawtell, Co. Somerset</p>
+        </div>
+        <div class="footer-links">
+          <a class="email" href="mailto:thaisartell@gmail.com">thaisartell@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

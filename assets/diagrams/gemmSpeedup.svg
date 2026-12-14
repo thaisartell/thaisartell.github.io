@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 322" width="640" height="322" role="img" aria-labelledby="t d">
+<title id="t">FP32 GEMM accelerator: estimated speedup over baseline by optimization step</title>
+<desc id="d">Baseline: 1×; Tiling, 16 × 16 buffers: 8.3×; Pipelined load/store: 8.6×; Pipelined compute: 223.6×; Loop flatten: 843.5×; Unroll + array partition: 1264.5×; 512-bit wide bus (final): 435×. Estimates from Vitis HLS synthesis (cycles × clock), 4096 × 4096 FP32 matrices.</desc>
+<style>text{font-family:"Latin Modern Roman","Computer Modern Serif",Georgia,"Times New Roman",serif;fill:#161513}.lab{font-size:13px}.val{font-size:12px;fill:#3b342e}.ax{font-size:11px;fill:#6b625a}</style>
+<line x1="196.0" y1="30" x2="196.0" y2="296" stroke="#e6e0d4" stroke-width="1"/>
+<text class="ax" x="196.0" y="312" text-anchor="middle">0×</text>
+<line x1="266.0" y1="30" x2="266.0" y2="296" stroke="#e6e0d4" stroke-width="1"/>
+<text class="ax" x="266.0" y="312" text-anchor="middle">250×</text>
+<line x1="336.0" y1="30" x2="336.0" y2="296" stroke="#e6e0d4" stroke-width="1"/>
+<text class="ax" x="336.0" y="312" text-anchor="middle">500×</text>
+<line x1="406.0" y1="30" x2="406.0" y2="296" stroke="#e6e0d4" stroke-width="1"/>
+<text class="ax" x="406.0" y="312" text-anchor="middle">750×</text>
+<line x1="476.0" y1="30" x2="476.0" y2="296" stroke="#e6e0d4" stroke-width="1"/>
+<text class="ax" x="476.0" y="312" text-anchor="middle">1000×</text>
+<line x1="546.0" y1="30" x2="546.0" y2="296" stroke="#e6e0d4" stroke-width="1"/>
+<text class="ax" x="546.0" y="312" text-anchor="middle">1250×</text>
+<g><title>Baseline: 1× faster than baseline</title>
+<text class="lab" x="186" y="52" text-anchor="end">Baseline</text>
+<path d="M196 40 h1.0 a1.0 1.0 0 0 1 1.0 1.0 v14.0 a1.0 1.0 0 0 1 -1.0 1.0 h-1.0 z" fill="#8a8075"/>
+<text class="val" x="204.0" y="52">1×</text></g>
+<g><title>Tiling, 16 × 16 buffers: 8.3× faster than baseline</title>
+<text class="lab" x="186" y="88" text-anchor="end">Tiling, 16 × 16 buffers</text>
+<path d="M196 76 h1.2 a1.1620000000000061 1.1620000000000061 0 0 1 1.1620000000000061 1.1620000000000061 v13.675999999999988 a1.1620000000000061 1.1620000000000061 0 0 1 -1.1620000000000061 1.1620000000000061 h-1.2 z" fill="#8a8075"/>
+<text class="val" x="204.3" y="88">8.3×</text></g>
+<g><title>Pipelined load/store: 8.6× faster than baseline</title>
+<text class="lab" x="186" y="124" text-anchor="end">Pipelined load/store</text>
+<path d="M196 112 h1.2 a1.2039999999999935 1.2039999999999935 0 0 1 1.2039999999999935 1.2039999999999935 v13.592000000000013 a1.2039999999999935 1.2039999999999935 0 0 1 -1.2039999999999935 1.2039999999999935 h-1.2 z" fill="#8a8075"/>
+<text class="val" x="204.4" y="124">8.6×</text></g>
+<g><title>Pipelined compute: 223.6× faster than baseline</title>
+<text class="lab" x="186" y="160" text-anchor="end">Pipelined compute</text>
+<path d="M196 148 h58.6 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-58.6 z" fill="#8a8075"/>
+<text class="val" x="264.6" y="160">223.6×</text></g>
+<g><title>Loop flatten: 843.5× faster than baseline</title>
+<text class="lab" x="186" y="196" text-anchor="end">Loop flatten</text>
+<path d="M196 184 h232.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-232.2 z" fill="#8a8075"/>
+<text class="val" x="438.2" y="196">843.5×</text></g>
+<g><title>Unroll + array partition: 1264.5× faster than baseline</title>
+<text class="lab" x="186" y="232" text-anchor="end">Unroll + array partition</text>
+<path d="M196 220 h350.1 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-350.1 z" fill="#8a8075"/>
+<text class="val" x="556.1" y="232">1264.5×</text></g>
+<g><title>512-bit wide bus (final): 435× faster than baseline</title>
+<text class="lab" x="186" y="268" text-anchor="end">512-bit wide bus (final)</text>
+<path d="M196 256 h117.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-117.8 z" fill="#161513"/>
+<text class="val" x="323.8" y="268">435×</text></g>
+<line x1="196" y1="30" x2="196" y2="296" stroke="#161513" stroke-width="1"/>
+</svg>

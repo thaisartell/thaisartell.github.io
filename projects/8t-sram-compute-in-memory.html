@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>8T SRAM Compute-in-Memory Array | Richard Sartell</title>
+    <meta name="description" content="16 by 8 8T SRAM compute-in-memory array in ASAP7 7 nm: dot products within 1.5% of ideal at 0.72 fJ per MAC.">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../index.html" aria-label="Richard Sartell, home">
+          <img src="../assets/images/coat-of-arms.png" width="323" height="520" alt="">
+          <span class="brand-name" aria-hidden="true">S</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Projects</a>
+          <a href="../work.html">Work</a>
+          <a href="../cookbook.html">Cookbook</a>
+          <a href="../assets/resume/richard-sartell-resume.pdf">R&eacute;sum&eacute;</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case-header">
+        <a class="back-home-link" href="index.html">&larr; All projects</a>
+        <p class="eyebrow">EE 5323, University of Minnesota</p>
+        <h1>8T SRAM Compute-in-Memory Array</h1>
+        <p class="hero-subtitle">Cadence Virtuoso and HSPICE, ASAP7 7&nbsp;nm</p>
+      </section>
+
+      <div class="case-layout">
+        <article class="case-outline">
+          <section>
+            <h2>Overview</h2>
+            <p>
+              A 16-row &times; 8-column array of 8T SRAM cells that does multiply-accumulate inside the memory. Each cell stores a
+              1-bit weight; a 4-bit input arrives as pulses on its read wordline; every pulse on a cell storing 1 pulls a fixed step
+              of charge off the read bitline. The bitline drop is the dot product, and all 8 columns compute at once.
+            </p>
+            <figure class="case-figure case-figure-wide">
+              <img src="../assets/diagrams/sramArraySchematic.png" width="1125" height="594" alt="Virtuoso schematic of the 16 by 8 array: eight column instances sharing 16 read and write wordlines and the precharge signal">
+              <figcaption>16&thinsp;&times;&thinsp;8 array in Virtuoso: 8 columns share the 16 read wordlines and precharge.</figcaption>
+            </figure>
+          </section>
+          <section>
+            <h2>The Cell</h2>
+            <p>
+              Six transistors hold the bit; two more form a separate read port, so reading never disturbs the stored value. A cell
+              storing 1 turns on the lower read transistor, and a pulse on the read wordline then drains the bitline through both.
+            </p>
+            <figure class="case-figure case-figure-wide">
+              <img src="../assets/diagrams/sramCellSchematic.png" width="1585" height="791" loading="lazy" alt="Virtuoso schematic of the 8T SRAM cell: cross-coupled inverters M1 to M4, write access transistors M5 and M6, and the read stack M7 and M8 between rbl and VSS">
+              <figcaption>8T cell in Virtuoso, all transistors 2 fins. M7 and M8 are the read port.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Read and write.</strong> Write 1, read, write 0, read: a stored 1 pulls the bitline 100&nbsp;mV down in 255&nbsp;ps; a stored 0 leaves it at 0.7&nbsp;V. Eight cells on one bitline do it in about 30&nbsp;ps.</li>
+              <li><strong>Unit pulse.</strong> I swept the wordline pulse from 3 to 20&nbsp;ps and chose 7&nbsp;ps, which removes 2.53&nbsp;mV per multiply. A hand calculation from the measured 41&nbsp;&micro;A read current predicts 2.87&nbsp;mV, 12% high.</li>
+              <li><strong>1-bit multiply.</strong> Only input 1 with weight 1 moves the bitline; the other three cases leak under 0.05&nbsp;mV.</li>
+              <li><strong>Linearity.</strong> On a 16-row column, the drop stays linear up to about 128 unit pulses, then bends: 256 pulses give 595&nbsp;mV, not the 720&nbsp;mV a straight line predicts. This matches the 7&nbsp;nm macro in Sinangil et al. (JSSC 2021).</li>
+              <li><strong>Precharge.</strong> A 4-fin precharge transistor restored the bitline to only 0.658&nbsp;V in 0.6&nbsp;ns, short of 0.7&nbsp;V; 16 fins fixed it.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Input Encoding</h2>
+            <p>
+              I compared two ways of driving a 4-bit input: separate 7&nbsp;ps unit pulses, one per count, and one pulse stretched to
+              the input&rsquo;s width (PWM). Unit pulses track the ideal line: at an input of 15 the ratio is 14.95, 0.3% low. PWM runs
+              about 12% high, because a fixed per-pulse loss is paid once per input instead of once per count. The array uses unit pulses.
+            </p>
+            <figure class="case-figure case-figure-wide">
+              <img src="../assets/diagrams/sramMacAccuracy.png" width="1200" height="742" loading="lazy" alt="Scatter plot of simulated versus ideal MAC for a 16-row column: multi-pulse points on the ideal line up to about 140, falling below it near 200; PWM points above the line">
+              <figcaption>Simulated vs. ideal MAC, one 16-row column, 14 random vectors. Large MACs compress as the bitline voltage drops.</figcaption>
+            </figure>
+          </section>
+          <section>
+            <h2>Results</h2>
+            <p>One operation, 8 columns, random 4-bit inputs and binary weights:</p>
+            <table class="data-table">
+              <thead><tr><th scope="col">Column</th><th scope="col">Ideal MAC</th><th scope="col">Simulated</th><th scope="col">Error</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>75</td><td>73.85</td><td>&minus;1.53%</td></tr>
+                <tr><th scope="row">1</th><td>61</td><td>60.30</td><td>&minus;1.15%</td></tr>
+                <tr><th scope="row">2</th><td>55</td><td>54.50</td><td>&minus;0.92%</td></tr>
+                <tr><th scope="row">3</th><td>49</td><td>48.64</td><td>&minus;0.73%</td></tr>
+                <tr><th scope="row">4</th><td>37</td><td>36.86</td><td>&minus;0.38%</td></tr>
+                <tr><th scope="row">5</th><td>31</td><td>30.98</td><td>&minus;0.05%</td></tr>
+                <tr><th scope="row">6</th><td>28</td><td>28.07</td><td>+0.24%</td></tr>
+                <tr><th scope="row">7</th><td>48</td><td>47.66</td><td>&minus;0.70%</td></tr>
+              </tbody>
+            </table>
+            <p>
+              <strong>Energy.</strong> With real inverter drivers, one operation draws 91.5&nbsp;fJ: 66% to recharge the bitlines,
+              30% in the wordline drivers, 4% in the precharge driver. That is 0.715&nbsp;fJ for each of the 128 MACs.
+            </p>
+            <p>
+              <strong>Leakage.</strong> A cell storing 1 leaks about 0.50&nbsp;nA, one storing 0 about 0.20&nbsp;nA (the stacked read
+              transistors). Over one compute window the droop is under 0.03 of a step.
+            </p>
+            <p class="case-note">ASAP7 TT corner, 0.7&nbsp;V, 85&nbsp;&deg;C, 100&nbsp;fF per bitline. Wordline wire capacitance and the
+              readout ADC are not modeled.</p>
+          </section>
+        </article>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href="../index.html" aria-label="Home"><img class="footer-crest" src="../assets/images/coat-of-arms.png" width="323" height="520" alt=""></a>
+        <div>
+          <p class="motto">Caelum ipsum petimus</p>
+          <p class="motto-translation">We seek heaven itself. &mdash; Sawtell, Co. Somerset</p>
+        </div>
+        <div class="footer-links">
+          <a class="email" href="mailto:thaisartell@gmail.com">thaisartell@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects | Richard Sartell</title>
+    <meta name="description" content="Projects by Richard Sartell: robotic surgical simulation firmware, a Linux connection-sharing service, smart NAS, and an ECG system.">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/lmroman9-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../index.html" aria-label="Richard Sartell, home">
+          <img src="../assets/images/coat-of-arms.png" width="323" height="520" alt="">
+          <span class="brand-name" aria-hidden="true">S</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../projects/index.html" aria-current="page">Projects</a>
+          <a href="../work.html">Work</a>
+          <a href="../cookbook.html">Cookbook</a>
+          <a href="../assets/resume/richard-sartell-resume.pdf">R&eacute;sum&eacute;</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <header class="section-head">
+          <div class="ornament-rule" aria-hidden="true"><span class="tile"></span></div>
+          <h1 id="projects-heading">Projects</h1>
+        </header>
+
+        <div class="project-list">
+          <article class="project" id="project-syndex">
+            <div class="project-copy">
+              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>STRIVE Medical, University of Minnesota</span></p>
+              <h3><a href="syndex.html">SynDex</a></h3>
+              <p class="project-subtitle">Robotic surgical simulation system</p>
+              <p>
+                Led firmware development for a desktop-connected robotic surgical training arm: a Teensy 4.1
+                reading joint encoders over I2C, driving ODrive motor controllers over CAN, and streaming a custom
+                USB packet format to a Unity simulation.
+              </p>
+              <a class="read-more" href="syndex.html">Learn more &rarr;</a>
+            </div>
+            <figure class="project-figure">
+              <img src="../assets/diagrams/syndexAssembly_2.png" width="648" height="339" loading="lazy" alt="SynDex robotic arm CAD model beside the controller PCB layout">
+            </figure>
+          </article>
+
+          <article class="project" id="project-linux-ics">
+            <div class="project-copy">
+              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>Boston Scientific</span></p>
+              <h3><a href="linux-internet-connection-sharing.html">Linux Internet Connection Sharing</a></h3>
+              <p class="project-subtitle">R&amp;D systems engineering internship</p>
+              <p>
+                A Bash/systemd connectivity service for a medical imaging platform: interface discovery, IPv4 and
+                DNS forwarding, NAT, and firewall management, with a diagnostic service for maintenance verification.
+              </p>
+              <a class="read-more" href="linux-internet-connection-sharing.html">Learn more &rarr;</a>
+            </div>
+            <figure class="project-figure">
+              <img src="../assets/diagrams/icsNetworkFlow.png" width="1127" height="750" loading="lazy" alt="Conceptual network flow for the Linux Internet Connection Sharing service">
+            </figure>
+          </article>
+
+          <article class="project" id="project-smart-nas">
+            <div class="project-copy">
+              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>Senior Design Project</span></p>
+              <h3><a href="smart-network-attached-storage.html">Smart Network-Attached Storage</a></h3>
+              <p class="project-subtitle">Embedded control and hardware validation</p>
+              <p>
+                Raspberry Pi Pico 2 W captive portal that toggles GPIO as a power-control module for automated
+                wireless backup, plus stage-by-stage stress testing of the over-voltage protection circuit.
+              </p>
+              <a class="read-more" href="smart-network-attached-storage.html">Learn more &rarr;</a>
+            </div>
+            <figure class="project-figure">
+              <img src="../assets/diagrams/snasAssemblyPhoto.png" width="233" height="166" loading="lazy" alt="Physical Smart NAS assembly with its stacked controller and protection circuit boards">
+            </figure>
+          </article>
+
+          <article class="project" id="project-gemm">
+            <div class="project-copy">
+              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>EE 4301, University of Minnesota</span></p>
+              <h3><a href="fp32-gemm-accelerator.html">FP32 GEMM Accelerator</a></h3>
+              <p class="project-subtitle">Vitis HLS, AMD Alveo U50</p>
+              <p>
+                Took a 4096&thinsp;&times;&thinsp;4096 single-precision matrix multiply from 34,105&nbsp;s to 78&nbsp;s
+                (435&times;) through tiling, pipelining, a 16&thinsp;&times;&thinsp;16 unrolled compute array, and 512-bit AXI transfers.
+              </p>
+              <a class="read-more" href="fp32-gemm-accelerator.html">Learn more &rarr;</a>
+            </div>
+            <figure class="project-figure">
+              <img src="../assets/diagrams/gemmSpeedup.svg" width="640" height="322" loading="lazy" alt="Bar chart of estimated speedup per optimization step, from 1 times at baseline to 1264.5 times after unrolling, with the final wide-bus design at 435 times">
+            </figure>
+          </article>
+
+          <article class="project" id="project-sram">
+            <div class="project-copy">
+              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>EE 5323, University of Minnesota</span></p>
+              <h3><a href="8t-sram-compute-in-memory.html">8T SRAM Compute-in-Memory Array</a></h3>
+              <p class="project-subtitle">Cadence Virtuoso, HSPICE, ASAP7 7&nbsp;nm</p>
+              <p>
+                A 16&thinsp;&times;&thinsp;8 array that computes eight 4-bit &times; 1-bit dot products at once on its read bitlines:
+                within 1.5% of ideal, at 0.72&nbsp;fJ per MAC.
+              </p>
+              <a class="read-more" href="8t-sram-compute-in-memory.html">Learn more &rarr;</a>
+            </div>
+            <figure class="project-figure">
+              <img src="../assets/diagrams/sramCellSchematic.png" width="1585" height="791" loading="lazy" alt="Virtuoso schematic of the 8T SRAM cell: cross-coupled inverters, write access transistors, and a two-transistor read port">
+            </figure>
+          </article>
+
+          <article class="project" id="project-ecg">
+            <div class="project-copy">
+              <p class="project-kicker"><span class="numeral" aria-hidden="true"></span><span>Junior Design Project</span></p>
+              <h3><a href="electrocardiogram-acquisition-system.html">Electrocardiogram (ECG/EKG) System</a></h3>
+              <p class="project-subtitle">Analog front end, PCB, MCU acquisition, UART visualization</p>
+              <p>
+                Designed and verified an Altium PCB. Tested end to end and stage by stage, from the analog
+                heartbeat at the electrodes to the digital trace on screen.
+              </p>
+              <a class="read-more" href="electrocardiogram-acquisition-system.html">Learn more &rarr;</a>
+            </div>
+            <figure class="project-figure">
+              <img src="../assets/diagrams/ecgPcbRender.png" width="1289" height="986" loading="lazy" alt="3D render of the ECG acquisition PCB">
+            </figure>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <a href="../index.html" aria-label="Home"><img class="footer-crest" src="../assets/images/coat-of-arms.png" width="323" height="520" alt=""></a>
+        <div>
+          <p class="motto">Caelum ipsum petimus</p>
+          <p class="motto-translation">We seek heaven itself. &mdash; Sawtell, Co. Somerset</p>
+        </div>
+        <div class="footer-links">
+          <a class="email" href="mailto:thaisartell@gmail.com">thaisartell@gmail.com</a>
+          <a class="social-link" href="https://github.com/thaisartell" aria-label="GitHub profile">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C15.5 5.1 16.5 5.2 16.5 5.2c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/richardsartell/" aria-label="LinkedIn profile">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 3h-17A2.5 2.5 0 0 0 1 5.5v13A2.5 2.5 0 0 0 3.5 21h17a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 20.5 3ZM8 18H5V9h3v9ZM6.5 7.8A1.8 1.8 0 1 1 6.5 4a1.8 1.8 0 0 1 0 3.8ZM19 18h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V18h-3V9h2.9v1.2h.1c.4-.8 1.4-1.6 2.7-1.6 2.9 0 3.8 1.9 3.8 4.4v5Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
