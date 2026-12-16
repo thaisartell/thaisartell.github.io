@@ -32,15 +32,20 @@
         <p class="eyebrow">EE 4301, University of Minnesota</p>
         <h1>FP32 GEMM Accelerator</h1>
         <p class="hero-subtitle">Vitis HLS on AMD Alveo U50</p>
+        <dl class="stat-row">
+          <div class="stat"><dt>435&times;</dt><dd>faster than the unoptimized kernel</dd></div>
+          <div class="stat"><dt>78&nbsp;s</dt><dd>down from 34,105&nbsp;s, estimated</dd></div>
+          <div class="stat"><dt>2,048</dt><dd>DSPs: 256 multiply-adds per cycle</dd></div>
+        </dl>
       </section>
 
       <div class="case-layout">
         <article class="case-outline">
           <section>
             <h2>Overview</h2>
+            <p class="lede">A hardware kernel for single-precision matrix multiply (C = &alpha;AB + &beta;C) on 4096&thinsp;&times;&thinsp;4096 matrices.</p>
             <p>
-              A hardware kernel for single-precision matrix multiply (C = &alpha;AB + &beta;C) on 4096&thinsp;&times;&thinsp;4096 matrices,
-              written in C++ for Vitis HLS and targeting the Alveo U50. Starting from a kernel with no pragmas, I applied one
+              Written in C++ for Vitis HLS, targeting the Alveo U50. Starting from a kernel with no pragmas, I applied one
               optimization at a time and measured each from the synthesis report.
             </p>
             <figure class="case-figure case-figure-wide">

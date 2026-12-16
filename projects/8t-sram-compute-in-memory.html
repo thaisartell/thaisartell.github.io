@@ -32,14 +32,20 @@
         <p class="eyebrow">EE 5323, University of Minnesota</p>
         <h1>8T SRAM Compute-in-Memory Array</h1>
         <p class="hero-subtitle">Cadence Virtuoso and HSPICE, ASAP7 7&nbsp;nm</p>
+        <dl class="stat-row">
+          <div class="stat"><dt>1.5%</dt><dd>worst-case error across 8 parallel dot products</dd></div>
+          <div class="stat"><dt>0.72&nbsp;fJ</dt><dd>energy per multiply-accumulate</dd></div>
+          <div class="stat"><dt>128</dt><dd>MACs in one read operation</dd></div>
+        </dl>
       </section>
 
       <div class="case-layout">
         <article class="case-outline">
           <section>
             <h2>Overview</h2>
+            <p class="lede">A 16-row &times; 8-column array of 8T SRAM cells that does multiply-accumulate inside the memory.</p>
             <p>
-              A 16-row &times; 8-column array of 8T SRAM cells that does multiply-accumulate inside the memory. Each cell stores a
+              Each cell stores a
               1-bit weight; a 4-bit input arrives as pulses on its read wordline; every pulse on a cell storing 1 pulls a fixed step
               of charge off the read bitline. The bitline drop is the dot product, and all 8 columns compute at once.
             </p>

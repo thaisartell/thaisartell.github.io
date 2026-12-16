@@ -527,17 +527,48 @@ h4 {
 }
 
 .project-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
   margin: 0;
-  border: 1px solid var(--line);
-  padding: 0.6rem;
-  background: #ffffff;
 }
 
-.project-figure img {
+/* Thumbnails are pre-dithered (assets/thumbs) to two tones, one dot per CSS
+   pixel, and shown at natural size with crisp square dots. The original
+   image sits on top at the same size and fades in on hover or focus. */
+.thumb {
+  position: relative;
   display: block;
+  max-width: 100%;
+}
+
+.thumb-dither {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.thumb-clear {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 260px;
+  height: 100%;
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-figure:hover .thumb-clear,
+.project:focus-within .thumb-clear {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb-clear {
+    transition: none;
+  }
 }
 
 /* ---------- Work history ---------- */
@@ -1460,8 +1491,8 @@ h4 {
     text-align: left;
   }
 
-  .project-figure img {
-    height: 200px;
+  .project-figure {
+    min-height: 200px;
   }
 
   .footer-crest {
@@ -1522,4 +1553,98 @@ h4 {
   color: var(--ink-soft);
   font-size: 0.9rem;
   font-style: italic;
+}
+
+/* ---------- Case pages: hairlines, ledes, stat rows ---------- */
+
+.case-layout {
+  container-type: inline-size;
+}
+
+/* Each section opens on a hairline across the full content width (wider
+   than the text column); the heading sits just under it. */
+.case-outline section {
+  position: relative;
+  border-top: 0;
+  padding-top: 0.7rem;
+  padding-bottom: 1.5rem;
+}
+
+.case-outline section::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqi; /* content width of .case-layout */
+  border-top: 1px solid var(--ink);
+  content: "";
+}
+
+.case-outline h2 {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.case-outline p,
+.case-outline ul {
+  max-width: 64ch;
+}
+
+/* One large statement, then small body text. */
+.case-outline .lede {
+  max-width: 28em;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 2.25rem 0 1rem;
+}
+
+.stat {
+  border-top: 1px solid var(--ink);
+  padding-top: 0.6rem;
+}
+
+.stat dt {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.stat dd {
+  max-width: 16em;
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  .stat-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .stat dt {
+    font-size: 1.9rem;
+  }
+
+  .stat dd {
+    margin: 0;
+  }
 }
